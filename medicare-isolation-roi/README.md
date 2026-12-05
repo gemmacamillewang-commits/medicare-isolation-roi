@@ -10,7 +10,7 @@ How much could Medicare save if older adults felt less isolated? This project es
 
 | File | What it does |
 |---|---|
-| `stata/isolation_models.do` | Builds a five-item subjective isolation score from NHATS Round 1 and fits survey-weighted regression models |
+| `stata/isolation_models.do` | Builds a five-item subjective isolation score from NHATS R1 and fits survey-weighted regression models |
 | `python/roi_calculations.ipynb` | Translates the model estimates into per-person savings and projects them over time |
 
 ## Methods
@@ -27,15 +27,6 @@ How much could Medicare save if older adults felt less isolated? This project es
 ## Data
 
 This project uses Round 1 public-use files from the [National Health and Aging Trends Study (NHATS)](https://www.nhats.org), available to registered users. **No data, input spreadsheets or results are included in this repository.** Please follow NHATS's data-use and citation terms.
-
-## Running it
-
-1. Place `NHATS_Round_1_SP_File.dta` and `NHATS_Round_1_Tracker_File.dta` in your Stata working directory and run `stata/isolation_models.do`.
-2. Prepare an input workbook named `roi_inputs2.xlsx`:
-   - `calculations` sheet: `outcome_name` (`hospital_stays`, `fall_last_year`), `model_type`, `beta`, `se`, `ci_low`, `ci_high`, `p_value`, `baseline_value`, `cost_per_event`
-   - `Sheet2`: `intervention_name`, `delta_iso`, `program_cost_perperson`
-   - `REVISED results` sheet: a header row and five intervention rows, with hospital results in columns A to E and falls results in columns G to K (`Intervention`, `Events Avoided`, `Savings ($)`, `Program Cost`, `Net ROI`), copied from the first cell's output
-3. Open the notebook in Google Colab, run all cells and upload the workbook when prompted.
 
 ## Limitations
 
